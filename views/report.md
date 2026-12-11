@@ -1,7 +1,7 @@
 ## システム対象
 
 - 銃の種類・分類
-- ゲームジャンル
+- ゲーム
 - 音楽
 
 ## ページ遷移
@@ -12,18 +12,44 @@
 stateDiagram-v2
 [*] --> entry:ページ一覧
 entry : /gun
-entry --> /gun_kinds:銃の種類
-entry --> /gun_add:銃追加
-/gun_kinds --> /gun_ar:アサルトライフル
-/gun_kinds --> /gun_mg:マシンガン
-/gun_kinds --> /gun_smg:サブマシンガン
-/gun_kinds --> /gun_sr:スナイパーライフル
-/gun_ar --> /guns_ar:アサルトライフル一覧
-/gun_mg --> /guns_mg:マシンガン一覧
-/gun_smg --> /guns_smg:サブマシンガン一覧
-/gun_sr --> /guns_sr:スナイパーライフル一覧
+entry --> /gun/kinds:銃の種類
+entry --> /gun/:銃追加
+/gun/kinds --> /gun/ar:アサルトライフル
+/gun/kinds --> /gun/mg:マシンガン
+/gun/kinds --> /gun/smg:サブマシンガン
+/gun/kinds --> /gun/sr:スナイパーライフル
+/gun/ar --> /guns/ar:アサルトライフル一覧
+/gun/mg --> /guns/mg:マシンガン一覧
+/gun/smg --> /guns/smg:サブマシンガン一覧
+/gun/sr --> /guns/sr:スナイパーライフル一覧
 ```
+
+### ゲーム
+
+```mermaid
+stateDiagram-v2
+[*] --> entry:ページ一覧
+entry : /game
+entry --> /game/kinds:銃のジャンル
+entry --> /gun/add:銃追加
+/gun/kinds --> /gun/ar:アサルトライフル
+/gun/kinds --> /gun/mg:マシンガン
+/gun/kinds --> /gun/smg:サブマシンガン
+/gun/kinds --> /gun/sr:スナイパーライフル
+/gun/ar --> /guns/ar:アサルトライフル一覧
+/gun/mg --> /guns/mg:マシンガン一覧
+/gun/smg --> /guns/smg:サブマシンガン一覧
+/gun/sr --> /guns/sr:スナイパーライフル一覧
+```
+
 
 ## スキーム
 
+### 銃
 
+| 項目名 | 型 | 内容 |
+|:-|:-:|-:|
+|  |  |  |
+| name |  | 銃名 |
+| m_number |  | 型番 |
+| mfr. |  | 製造元 |
