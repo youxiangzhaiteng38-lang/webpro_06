@@ -218,17 +218,16 @@ app.get("/gun/create/", (req,res) => {
 }
 );
 
-app.post("/keiyo2", (req, res) => {
+app.post("/gun", (req, res) => {
   // 本来ならここにDBとのやり取りが入る
   const id = guns.length + 1;
-  const code = req.body.code;
   const name = req.body.name;
-  const change = req.body.change;
-  const passengers = req.body.passengers;
-  const distance = req.body.distance;
-  station2.push( { id: id, code: code, name: name, m_number: m_number, "mfr.": "mfr.", type: type } );
+  const m_number = req.body.m_number;
+  const mfr = req.body["mfr."];
+  const type = req.body.type;
+  guns.push( { id: id, name: name, m_number: m_number, "mfr.": mfr, type: type } );
   console.log( guns );
-  res.render('/gun', {data: guns} );
+  res.redirect('/gun');
 });
 
 app.get("/gun/:number", (req,res) => {
@@ -252,13 +251,74 @@ app.post("/gun/update/:number", (req,res) => {
   res.redirect("/gun");
 });
 
-app.get("/keiyo2/delete/:number", (req, res) => {
+app.get("/gun/delete/:number", (req, res) => {
   // 本来は削除の確認ページを表示する
   // 本来は削除する番号が存在するか厳重にチェックする
   // 本来ならここにDBとのやり取りが入る
   guns.splice( req.params.number, 1 );
   res.redirect('/gun' );
 });
+
+let games = [
+  { id:1, name:"スーパーマリオブラザーズ", maker:"任天堂", type:"アクション", "units.":40240000 },
+  { id:2, name:"ドラゴンクエスト", maker:"エニックス", type:"RPG", "units.":1500000 },
+  { id:3, name:"テトリス", maker:"アレクセイ・パジトノフ", type:"パズル", "units.":520000 },
+];
+
+app.get("/game", (req, res) => {
+  // 本来ならここにDBとのやり取りが入る
+  res.render('game', {data: games} );
+});
+
+app.get("/game/create", (req, res) => {
+  res.redirect('/public/game_new.html');
+});
+
+app.post("/game", (req, res) => {
+  // 本来ならここにDBとのやり取りが入る
+  const id = games.length + 1;
+  const name = req.body.name;
+  const change = req.body.maker;
+  const passengers = req.body.type;
+  const units = req.body["units."];
+  games.push( { id: id, name: name, maker: maker, type: type, "units.": units } );
+  console.log( games );
+  res.render('/game', {data: games} );
+});
+
+app.get("/game/delete/:number", (req, res) => {
+  // 本来は削除の確認ページを表示する
+  // 本来は削除する番号が存在するか厳重にチェックする
+  // 本来ならここにDBとのやり取りが入る
+  games.splice( req.params.number, 1 );
+  res.redirect('/game');
+});
+
+app.get("/game/edit/:number", (req, res) => {
+  // 本来ならここにDBとのやり取りが入る
+  const number = req.params.number;
+  const detail = games[ number ];
+  res.render('game_edit', { id: number, data: detail });
+});
+
+app.post("/game/update/:number", (req, res) => {
+  // 本来は変更する番号が存在するか，各項目が正しいか厳重にチェックする
+  // 本来ならここにDBとのやり取りが入る
+  games[req.params.number].name = req.body.name;
+  games[req.params.number].maker = req.body.maker;
+  games[req.params.number].type = req.body.type;
+  games[req.params.number]["units."] = req.body["units."];
+  console.log( games );
+  res.redirect('/game');
+});
+
+app.get("/game/:number", (req, res) => {
+  // 本来ならここにDBとのやり取りが入る
+  const number = req.params.number;
+  const detail = games[ number ];
+  res.render('game_detail', { id: number, data: detail });
+});
+
 
 
 app.listen(8080, () => console.log("Example app listening on port 8080!"));
