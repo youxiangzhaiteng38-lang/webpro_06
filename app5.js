@@ -319,6 +319,56 @@ app.get("/game/:number", (req, res) => {
   res.render('game_detail', { id: number, data: detail });
 });
 
+app.get("/music", (req, res) => {
+  // 本来ならここにDBとのやり取りが入る
+  res.render('music', { data: musics });
+});
 
+app.get("/music/create", (req, res) => {
+  res.redirect('/public/music_new.html');
+});
+
+app.post("/music", (req, res) => {
+  // 本来ならここにDBとのやり取りが入る
+  const id = musics.length + 1;
+  const name = req.body.name;
+  const time = req.body.time;
+  const composer = req.body.composer;
+  const type = req.body.type;
+  musics.push( { id: id, name: name, time: time, composer: composer, type: type } );
+  console.log( musics );
+  res.redirect('/music');
+});
+
+app.get("/music/delete/:number", (req, res) => {
+  // 本来は削除の確認ページを表示する
+  // 本来は削除する番号が存在するか厳重にチェックする
+  // 本来ならここにDBとのやり取りが入る
+  musics.splice( req.params.number, 1 );
+  res.redirect('/music');
+});
+
+app.get("/music/edit/:number", (req, res) => {
+  // 本来ならここにDBとのやり取りが入る
+  const number = req.params.number;
+  const detail = musics[ number ];
+  res.render('music_edit', { id: number, data: detail });
+});
+
+app.post("/gun/update/:number", (req,res) => {
+  musics[req.params.number].name = req.body.name;
+  musics[req.params.number].time = req.body.time;
+  musics[req.params.number].composer = req.body.composer;
+  musics[req.params.number].type = req.body.type;
+  console.log( musics );
+  res.redirect("/music");
+});
+
+app.get("/music/:number", (req, res) => {
+  // 本来ならここにDBとのやり取りが入る
+  const number = req.params.number;
+  const detail = games[ number ];
+  res.render('music_detail', { id: number, data: detail });
+});
 
 app.listen(8080, () => console.log("Example app listening on port 8080!"));

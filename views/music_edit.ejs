@@ -1,0 +1,22 @@
+<!Doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title><%= data.name %></title>
+</head>
+<body>
+  <h2><%= data.name %>の編集</h2>
+  <form action="/music/update/<%= data.id - 1 %>" method="POST">
+    <table>
+      <tr><th>項目</th><th>データ</th></tr>
+      <tr><td>ID</td><td><%= data.id %></td></tr>
+      <tr><td>曲名</td><td><input type="text" name="name" value="<%= data.name %>"></td></tr>
+      <tr><td>演奏時間</td><td><input type="text" name="time" value="<%= data.time %>"></td></tr>
+      <tr><td>作曲者</td><td><input type="text" name="composer" value="<%= data.composer %>"></td></tr>
+      <tr><td>ジャンル</td><td><input type="text" name="type" value="<%= data.type %>"></td></tr>
+    </table>
+    <input type="submit" value="更新">
+  </form>
+  <a href="/music">曲一覧に戻る</a>
+</body>
+</html>
