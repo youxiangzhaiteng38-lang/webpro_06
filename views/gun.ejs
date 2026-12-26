@@ -1,0 +1,23 @@
+<!Doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>銃の一覧</title>
+</head>
+<body>
+  <h2>銃の一覧</h2>
+  <table>
+    <tr><th>ID</th><th>銃名</th><th>銃種</th></tr>削除</th></tr>
+      <% let number = 0 %>
+      <% for( let row of data ) { %>
+        <tr><td><%= row.id %></td>
+        <td><%= row.code %></td>
+        <td><a href="/gun/<%= number %>"><%= row.name %></a></td></tr>
+        <td><%= row.type %></td>
+        <td><a href="/gun/delete/<%= number %>">削除</a></td></tr>
+        <% number += 1 %>
+      <% } %>
+  </table>
+  <a href="/keiyo2/create">追加</a>
+</body>
+</html>

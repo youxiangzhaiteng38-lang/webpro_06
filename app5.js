@@ -203,9 +203,10 @@ app.post("/keiyo2/update/:number", (req, res) => {
 });
 
 let guns = [
-  {}
-  {}
-]
+  { id:1, name:"M4A1", m_number:"M4A1", "mfr.":"コルト", type:"アサルトライフル"},
+  { id:2, name:"MP5", m_number:"MP5A5", "mfr.":"ヘッケラー&コッホ", type:"サブマシンガン" },
+  { id:3, name:"M24", m_number:"M24 SWS", "mfr.":"レミントン", type:"スナイパーライフル" },
+];
 
 app.get("/gun", (req,res) => {
   res.render("/gun", {data:guns});
@@ -217,10 +218,23 @@ app.get("/gun/create/", (req,res) => {
 }
 );
 
+app.post("/keiyo2", (req, res) => {
+  // 本来ならここにDBとのやり取りが入る
+  const id = guns.length + 1;
+  const code = req.body.code;
+  const name = req.body.name;
+  const change = req.body.change;
+  const passengers = req.body.passengers;
+  const distance = req.body.distance;
+  station2.push( { id: id, code: code, name: name, m_number: m_number, "mfr.": "mfr.", type: type } );
+  console.log( guns );
+  res.render('/gun', {data: guns} );
+});
+
 app.get("/gun/:number", (req,res) => {
 const number = req.params.number;
 const detail = guns[ number ];
-res.render("gun_detail",{id: number, data: detail})
+res.render("gun_detail",{data: detail})
 })
 
 app.get("/gun/edit/:number",(req,res) => {
@@ -232,6 +246,19 @@ app.get("/gun/edit/:number",(req,res) => {
 app.post("/gun/update/:number", (req,res) => {
   guns[req.params.number].name = req.body.name;
   guns[req.params.number].m_number = req.body.m_number;
-})
+  guns[req.params.number]["mfr."] = req.body["mfr."];
+  guns[req.params.number].type = req.body.type;
+  console.log( guns );
+  res.redirect("/gun");
+});
+
+app.get("/keiyo2/delete/:number", (req, res) => {
+  // 本来は削除の確認ページを表示する
+  // 本来は削除する番号が存在するか厳重にチェックする
+  // 本来ならここにDBとのやり取りが入る
+  guns.splice( req.params.number, 1 );
+  res.redirect('/gun' );
+});
+
 
 app.listen(8080, () => console.log("Example app listening on port 8080!"));

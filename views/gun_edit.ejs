@@ -1,0 +1,22 @@
+<!Doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title><%= data.name %></title>
+</head>
+<body>
+  <h2><%= data.name %>の編集</h2>
+  <form action="/gun/update/<%= data.id - 1 %>" method="POST">
+    <table>
+      <tr><th>項目</th><th>データ</th></tr>
+      <tr><td>ID</td><td><input type="text" name="code" value="<%= data.id %>"></td></tr>
+      <tr><td>銃名</td><td><input type="text" name="name" value="<%= data.name %>"></td></tr>
+      <tr><td>型番</td><td><input type="text" name="m_number" value="<%= data.m_number %>"></td></tr>
+      <tr><td>製造元</td><td><input type="text" name="mfr." value="<%= data["mfr."] %>"></td></tr>
+      <tr><td>銃種</td><td><input type="text" name="type" value="<%= data.type %>"></td></tr>
+    </table>
+    <input type="submit" values="登録">
+  </form>
+  <a href="/gun/">駅一覧に戻る</a>
+</body>
+</html>

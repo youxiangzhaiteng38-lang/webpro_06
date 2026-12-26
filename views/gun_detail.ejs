@@ -1,0 +1,20 @@
+<!Doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title><%= data.name %></title>
+</head>
+<body>
+  <h2><%= data.name %>の詳細</h2>
+  <table>
+    <tr><th>項目</th><th>データ</th></tr>
+    <tr><td>ID</td><td><%= data.id %></td></tr>
+    <tr><td>銃名</td><td><%= data.name %></td></tr>
+    <tr><td>型番</td><td><%= data.m_number %></td></tr>
+    <tr><td>製造元</td><td><%= data.["mfr."] %></td></tr>
+    <tr><td>銃種</td><td><%= data.type %></td></tr>
+  </table>
+  <a href="/gun/edit/<%= id %>">編集</a>
+  <a href="/gun">銃一覧に戻る</a>
+</body>
+</html>
