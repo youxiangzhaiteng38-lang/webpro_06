@@ -210,7 +210,7 @@ let guns = [
 ];
 
 app.get("/gun", (req,res) => {
-  res.render("/gun", {data:guns});
+  res.render("gun", {data:guns});
 } 
 );
 
@@ -234,7 +234,7 @@ app.post("/gun", (req, res) => {
 app.get("/gun/:number", (req,res) => {
 const number = req.params.number;
 const detail = guns[ number ];
-res.render("gun_detail",{data: detail})
+res.render("gun_detail",{id: number, data: detail})
 })
 
 app.get("/gun/edit/:number",(req,res) => {
@@ -284,7 +284,7 @@ app.post("/game", (req, res) => {
   const units = req.body["units."];
   games.push( { id: id, name: name, maker: maker, type: type, "units.": units } );
   console.log( games );
-  res.render('/game', {data: games} );
+  res.redirect('/game');
 });
 
 app.get("/game/delete/:number", (req, res) => {
@@ -319,6 +319,12 @@ app.get("/game/:number", (req, res) => {
   const detail = games[ number ];
   res.render('game_detail', { id: number, data: detail });
 });
+
+let musics = [
+  { id:1, name:"ロウワー", time:"3:50", composer:"ぬゆり", type:"ボカロ" },
+  { id:2, name:"VEIL", time:"3:33", composer:"GUCCHO，Dubscribe", type:"EDM" },
+  { id:3, name:"ないものねだり", time:"4:00", composer:"谷口鮪", type:"J-POP" },
+];
 
 app.get("/music", (req, res) => {
   // 本来ならここにDBとのやり取りが入る
@@ -356,7 +362,7 @@ app.get("/music/edit/:number", (req, res) => {
   res.render('music_edit', { id: number, data: detail });
 });
 
-app.post("/gun/update/:number", (req,res) => {
+app.post("/music/update/:number", (req,res) => {
   musics[req.params.number].name = req.body.name;
   musics[req.params.number].time = req.body.time;
   musics[req.params.number].composer = req.body.composer;
@@ -368,7 +374,7 @@ app.post("/gun/update/:number", (req,res) => {
 app.get("/music/:number", (req, res) => {
   // 本来ならここにDBとのやり取りが入る
   const number = req.params.number;
-  const detail = games[ number ];
+  const detail = musics[ number ];
   res.render('music_detail', { id: number, data: detail });
 });
 
